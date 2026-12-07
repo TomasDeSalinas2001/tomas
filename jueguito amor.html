@@ -1,44 +1,321 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#17132c">
-<title>Tomás & Karen — Player 2</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21152e">
+<title>Amor en Pixel ❤️ Crea tu videojuego</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800;900&display=swap');
-:root{--pink:#ff78ad;--gold:#ffd780;--cream:#fff3e6;--night:#17132c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#44305f,#17132c 70%);color:var(--cream);font-family:Nunito,system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:12px}.wrap{width:min(100%,1000px)}header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}.brand{font:clamp(9px,2vw,13px) 'Press Start 2P';color:#ffd4e5;line-height:1.8}.sub{font-size:12px;color:#cbbddd}.game{border:4px solid #9275b4;border-radius:14px;overflow:hidden;background:#211b39;box-shadow:0 10px 0 #0c0a18,0 24px 60px #080611aa}.hud{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#30254d;gap:8px}.hud span:first-child{font:9px 'Press Start 2P';color:var(--gold);line-height:1.7}.hearts{color:var(--pink);letter-spacing:3px}.viewport{position:relative;background:#29344b;line-height:0}canvas{width:100%;height:auto;display:block;image-rendering:pixelated;touch-action:none}.toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#211a36dd;border:2px solid #ffe0a4;color:white;padding:8px 12px;border-radius:8px;font-weight:900;font-size:12px;white-space:nowrap;pointer-events:none}.dialog{position:absolute;left:3%;right:3%;bottom:12px;background:#fff3e6;color:#322442;border:4px solid #62456e;border-radius:10px;padding:12px 14px;box-shadow:5px 5px #171022;line-height:1.35;display:none}.dialog.show{display:block}.dialog strong{color:#a33e78}.dialog p{margin:5px 0 9px;font-weight:800}.dialog button,.btn{border:0;border-radius:8px;padding:9px 14px;background:linear-gradient(#ff9fc5,#f05b9a);color:#321b3d;font-weight:900;box-shadow:0 4px #a13d73}.controls{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;gap:12px;background:#211b39}.dpad{display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:36px 36px 36px;gap:3px}.dpad button,.action{background:#46365f;color:white;border:2px solid #9074b1;border-radius:9px;font-size:18px;font-weight:900;touch-action:none}.dpad button:nth-child(1){grid-column:2;grid-row:1}.dpad button:nth-child(2){grid-column:1;grid-row:2}.dpad button:nth-child(3){grid-column:2;grid-row:2}.dpad button:nth-child(4){grid-column:3;grid-row:2}.dpad button:nth-child(5){grid-column:2;grid-row:3}.action{padding:0 18px;height:52px;background:#f07eaa;color:#321b3d;font-size:14px}.hint{text-align:center;color:#c9b9db;font-size:11px;padding:8px}.overlay{position:fixed;inset:0;background:#100d1eeF;display:grid;place-items:center;padding:18px;z-index:5}.panel{width:min(560px,100%);background:#2a2143;border:4px solid #9878bb;border-radius:14px;padding:24px;text-align:center;box-shadow:0 10px #0c0917}.panel h1{font:clamp(15px,4vw,23px) 'Press Start 2P';color:#ffe0ec;line-height:1.7}.panel p{line-height:1.5}.panel img{width:min(75%,330px);max-height:210px;object-fit:contain}.panel button{margin-top:12px;padding:13px 20px;border:3px solid white;border-radius:8px;background:#ff8fba;font-weight:900;color:#301b3b}.hidden{display:none!important}.letter{font:17px/1.65 Georgia,serif;background:#ffebc9;color:#4a2d3d;padding:18px;text-align:left;border:5px solid #ad7975;border-radius:4px}.letter h2{text-align:center;color:#a13f73}
-@media(min-width:700px){.controls{padding:8px 16px}.dpad button{width:48px;height:38px}.dpad{grid-template-columns:48px 48px 48px;grid-template-rows:38px 38px 38px}}
-</style></head><body><main class="wrap"><header><div class="brand">♥ TOMÁS & KAREN<br>PLAYER 2</div><div class="sub">Nuestra aventura pixelada ✦</div></header><section class="game"><div class="hud"><span id="chapter">PRÓLOGO · EL LABORATORIO</span><span class="hearts" id="hearts">♡ ♡ ♡</span></div><div class="viewport"><canvas id="game" width="960" height="540" aria-label="Videojuego de aventura de Tomás y Karen"></canvas><div class="toast" id="toast">Explora y acércate a los objetos ✦</div><div class="dialog" id="dialog"><strong id="speaker">Tomás</strong><p id="words"></p><button id="continue">Continuar ♥</button></div></div><div class="controls"><div class="dpad"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="stop">●</button><button data-dir="right">▶</button><button data-dir="down">▼</button></div><button class="action" id="act">HABLAR / A</button></div><div class="hint">Muévete con las flechas o WASD · Acércate a los objetos y pulsa A</div></section></main>
-<div class="overlay" id="intro"><div class="panel"><img src="assets/personajes-pixel.png" alt="Tomás y Karen pixel art"><h1>UNA PUERTA.<br>UNA MIRADA.</h1><p>Una historia real convertida en aventura. Explora los recuerdos que hicieron comenzar todo.</p><button id="begin">COMENZAR AVENTURA ♥</button></div></div>
-<div class="overlay hidden" id="ending"><div class="panel"><h1>FIN... ¿O COMIENZO?</h1><div class="letter"><h2>Para Karen ♥</h2><p>Si pudiera volver a abrir aquella puerta, volvería a hacerlo mil veces, porque detrás de ella estabas tú.</p><p>Gracias por aquella primera mirada, por tu entusiasmo, por los esquites y aquella Coca que sin saberlo se convirtió en tradición. Gracias por aquel beso que cambió tantas cosas y por cada recuerdo que hemos construido.</p><p>No sabíamos qué pasaría después de ese beso, pero algo ya estaba naciendo. Me alegra haberme atrevido a dar aquel primer paso.</p><p>No sé qué aventuras nos esperan, pero quiero seguir descubriéndolas contigo. En esta vida, y en todas las que vengan, quiero seguir siendo tu Player 2.</p><p style="text-align:right;font-weight:bold">Te amo, Karen. ♡<br>— Tomás</p></div><button id="again">VOLVER A JUGAR ↻</button></div></div>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap');
+
+:root {
+  --pink:#ff75a9;
+  --purple:#a78bfa;
+  --dark:#21152e;
+  --cream:#fff4e8;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--dark);color:var(--cream);
+ font-family:Nunito,sans-serif;min-height:100vh;
+ background-image:radial-gradient(#ffffff12 1px,transparent 1px);
+ background-size:22px 22px;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:22px 7%;border-bottom:1px solid #ffffff18;
+}
+.logo{font-size:19px;font-weight:900;color:white}
+.logo span{color:var(--pink)}
+.pixel{font-family:'Press Start 2P',monospace}
+.hero{
+ max-width:1050px;margin:auto;padding:85px 22px 55px;
+ text-align:center;
+}
+.tag{
+ display:inline-block;padding:10px 16px;border-radius:30px;
+ background:#ff75a922;color:#ff9abd;font-weight:800;font-size:13px;
+}
+h1{font-size:clamp(35px,7vw,68px);line-height:1.12;margin:25px 0 15px}
+h1 span{color:var(--pink)}
+.hero p{font-size:18px;color:#d4c4df;max-width:600px;margin:0 auto 30px;line-height:1.7}
+.btn{
+ padding:15px 25px;border-radius:12px;font-weight:900;
+ background:var(--pink);color:#321b32;
+ box-shadow:0 5px 0 #a84273;transition:.15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.secondary{background:#ffffff15;color:white;box-shadow:none;border:1px solid #ffffff30}
+.scene{
+ max-width:650px;margin:50px auto 0;padding:24px;
+ background:#342341;border:3px solid #72517e;border-radius:18px;
+ box-shadow:0 12px 0 #120d1b;
+}
+.game-screen{
+ background:linear-gradient(#55365f,#9d547e 65%,#e9959d);
+ border:3px solid #f7c5d7;border-radius:10px;
+ padding:28px 12px;min-height:190px;display:grid;place-items:center;
+}
+.pixel-art{font-size:48px;letter-spacing:5px}
+.scene-caption{font-size:12px;color:#f9d6e8;margin-top:15px}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;max-width:900px;margin:40px auto;padding:0 20px 70px;
+}
+.feature{
+ background:#ffffff0b;border:1px solid #ffffff20;
+ border-radius:16px;padding:23px;text-align:center;
+}
+.feature .emoji{font-size:32px}
+.feature h3{margin:12px 0 6px}
+.feature p{color:#c7b7d1;font-size:14px;line-height:1.6}
+footer{text-align:center;color:#a99ab5;padding:25px;border-top:1px solid #ffffff18;font-size:13px}
+#builder,#game{display:none;max-width:760px;margin:35px auto;padding:20px}
+.panel{
+ background:#342341;border:1px solid #ffffff25;
+ padding:28px;border-radius:18px;
+}
+.progress{height:8px;background:#ffffff20;border-radius:20px;margin:18px 0 28px;overflow:hidden}
+.progress div{height:100%;width:16.6%;background:var(--pink);transition:.3s}
+.step{display:none}
+.step.active{display:block}
+h2{font-size:25px;margin-top:0}
+label{display:block;margin:17px 0 7px;font-weight:800}
+input,textarea,select{
+ width:100%;padding:13px;border:1px solid #ffffff35;
+ border-radius:10px;background:#21152e;color:white;outline:none;
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--pink)}
+.hint{font-size:13px;color:#c4b3ce}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:25px}
+.nav button{flex:1}
+.preview-card{
+ background:#453052;border:1px solid #ffffff25;
+ padding:18px;border-radius:14px;margin:12px 0;
+}
+.memory{color:#f5c2d8;font-size:14px}
+#game{max-width:800px}
+.game-title{text-align:center;color:var(--pink);font-size:clamp(23px,5vw,40px)}
+.game-section{margin:18px 0;padding:20px;background:#342341;border-radius:14px}
+.heart{color:var(--pink)}
+@media(max-width:650px){
+ .features{grid-template-columns:1fr}
+ .hero{padding-top:55px}
+ header{padding:18px}
+ .panel{padding:20px}
+ .nav{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">❤️ AMOR <span>EN PIXEL</span></div>
+ <button class="btn secondary" onclick="showBuilder()">Crear juego</button>
+</header>
+
+<main id="home">
+ <section class="hero">
+  <div class="tag">🎮 EL AMOR TAMBIÉN SE PUEDE JUGAR</div>
+  <h1>Tu historia merece<br>ser un <span>videojuego.</span></h1>
+  <p>Convierte tus recuerdos, aventuras y momentos especiales en una experiencia pixel art que tu persona favorita nunca olvidará.</p>
+  <button class="btn" onclick="showBuilder()">❤️ Crear mi videojuego</button>
+  <div class="scene">
+   <div class="game-screen">
+    <div>
+     <div class="pixel-art">👩🏻‍❤️‍👨🏻</div>
+     <div class="pixel" style="font-size:11px;line-height:2;margin-top:18px">PLAYER 1 + PLAYER 2</div>
+     <div style="margin-top:10px">Una aventura llamada amor ✨</div>
+    </div>
+   </div>
+   <div class="scene-caption">♡ UN JUEGO, DOS CORAZONES, INFINITOS RECUERDOS ♡</div>
+  </div>
+ </section>
+ <section class="features">
+  <div class="feature"><div class="emoji">🕹️</div><h3>Tu aventura</h3><p>Personaliza los protagonistas y crea vuestra historia.</p></div>
+  <div class="feature"><div class="emoji">💌</div><h3>Vuestros recuerdos</h3><p>Transforma momentos especiales en niveles de videojuego.</p></div>
+  <div class="feature"><div class="emoji">💗</div><h3>Un regalo único</h3><p>Termina con una carta y una sorpresa romántica.</p></div>
+ </section>
+</main>
+
+<section id="builder">
+ <div class="panel">
+  <div class="hint pixel" style="font-size:10px">AMOR EN PIXEL / CREATOR</div>
+  <div class="progress"><div id="bar"></div></div>
+
+  <div class="step active">
+   <h2>💗 ¿Quiénes protagonizan esta aventura?</h2>
+   <p class="hint">Primero necesitamos conocer a los protagonistas.</p>
+   <label>Nombre de la primera persona</label>
+   <input id="name1" placeholder="Ej. Alex">
+   <label>Nombre de la segunda persona</label>
+   <input id="name2" placeholder="Ej. Sam">
+   <label>¿Cómo se llama vuestro videojuego?</label>
+   <input id="title" placeholder="Ej. Nuestra historia de amor">
+  </div>
+
+  <div class="step">
+   <h2>📅 El comienzo de todo</h2>
+   <label>Fecha especial</label>
+   <input id="date" type="date">
+   <label>¿Dónde se conocieron?</label>
+   <input id="place" placeholder="Ej. En una cafetería">
+   <label>Cuéntanos cómo comenzó vuestra historia</label>
+   <textarea id="story" placeholder="Todo comenzó cuando..."></textarea>
+  </div>
+
+  <div class="step">
+   <h2>⭐ Tres recuerdos inolvidables</h2>
+   <label>Recuerdo número 1</label>
+   <textarea id="memory1" placeholder="Nuestra primera cita..."></textarea>
+   <label>Recuerdo número 2</label>
+   <textarea id="memory2" placeholder="Aquel viaje inolvidable..."></textarea>
+   <label>Recuerdo número 3</label>
+   <textarea id="memory3" placeholder="El momento en que..."></textarea>
+  </div>
+
+  <div class="step">
+   <h2>🎨 Elige vuestro universo</h2>
+   <label>Estilo visual</label>
+   <select id="style">
+    <option>Pixel art romántico</option>
+    <option>Pixel art fantasía</option>
+    <option>Pixel art retro arcade</option>
+   </select>
+   <label>Color favorito de vuestra aventura</label>
+   <select id="color">
+    <option value="#ff75a9">Rosa romántico 💗</option>
+    <option value="#a78bfa">Morado mágico 💜</option>
+    <option value="#65c8bc">Verde aventura 💚</option>
+    <option value="#e8ad61">Dorado especial 💛</option>
+   </select>
+  </div>
+
+  <div class="step">
+   <h2>❓ Una pregunta especial</h2>
+   <label>Escribe una pregunta sobre vuestra relación</label>
+   <input id="question" placeholder="¿Dónde fue nuestra primera cita?">
+   <label>Respuesta correcta</label>
+   <input id="answer" placeholder="En el parque">
+   <label>Una pista para ayudar</label>
+   <input id="hint" placeholder="Fue un lugar al aire libre">
+  </div>
+
+  <div class="step">
+   <h2>💌 La carta final</h2>
+   <label>Escribe tu dedicatoria</label>
+   <textarea id="letter" placeholder="Quiero que sepas que cada momento contigo..."></textarea>
+   <p class="hint">Esta carta aparecerá al final del videojuego.</p>
+   <div class="preview-card">❤️ ¡Tu historia está lista para convertirse en aventura!</div>
+  </div>
+
+  <div class="nav">
+   <button class="btn secondary" id="back" onclick="move(-1)" style="display:none">← Anterior</button>
+   <button class="btn" id="next" onclick="move(1)">Siguiente →</button>
+  </div>
+ </div>
+</section>
+
+<section id="game">
+ <div class="panel">
+  <div class="pixel" style="font-size:10px;color:var(--pink)">NEW ADVENTURE UNLOCKED</div>
+  <h1 class="game-title" id="gameTitle"></h1>
+  <div class="game-screen">
+   <div class="pixel-art">🧑🏻‍❤️‍🧑🏻</div>
+   <p>Una aventura de dos corazones</p>
+  </div>
+  <h2 style="text-align:center">Protagonistas</h2>
+  <div class="preview-card" id="players"></div>
+  <div class="game-section"><h3>🌟 El comienzo</h3><p id="beginning"></p></div>
+  <div class="game-section"><h3>💖 Nuestros recuerdos</h3><div id="memories"></div></div>
+  <div class="game-section">
+   <h3>❓ Pregunta del amor</h3>
+   <p id="gameQuestion"></p>
+   <input id="gameAnswer" placeholder="Escribe tu respuesta">
+   <button class="btn" style="margin-top:12px" onclick="checkAnswer()">Responder</button>
+   <p id="feedback"></p>
+  </div>
+  <div class="game-section" id="finalLetter" style="display:none">
+   <h2>💌 Una carta para ti</h2><p id="letterText"></p>
+   <div style="text-align:center;font-size:35px">❤️✨❤️</div>
+  </div>
+  <button class="btn" style="width:100%;margin-top:15px" onclick="shareGame()">💌 Compartir por WhatsApp</button>
+  <button class="btn secondary" style="width:100%;margin-top:15px" onclick="location.reload()">Crear otra aventura</button>
+ </div>
+</section>
+
+<footer>AMOR EN PIXEL ❤️ Hecho con amor, para historias que merecen ser eternas.</footer>
+
 <script>
-const c=document.getElementById('game'),ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;const chapter=document.getElementById('chapter'),toast=document.getElementById('toast'),dialog=document.getElementById('dialog'),speaker=document.getElementById('speaker'),words=document.getElementById('words');
-const couple=new Image();couple.src='assets/personajes-pixel.png';const pics=['assets/selfie-juntos.jpeg','assets/beso-plaza.jpeg','assets/manos-juntos.jpeg','assets/motos.jpeg','assets/beso-casa.jpeg'].map(s=>{let i=new Image();i.src=s;return i});
-let scene=0,player={x:130,y:360},keys={},move={x:0,y:0},near=null,dialogQueue=[],dialogIndex=0,shown=false,hearts=0,worldTime=0;
-const scenes=[
-{ name:'CAPÍTULO 1 · EL LABORATORIO',bg:'#8c9b88',floor:'#b9b39b',walls:'#657c73',objects:[{x:700,y:220,w:90,h:70,label:'La computadora',kind:'pc',text:'Tomás intentaba enseñarle todo a Karen. Ella quería aprender cada cosa, con muchísimo entusiasmo. Él estaba un poquito presionado… y también nervioso porque la veía preciosa.'},{x:330,y:170,w:95,h:75,label:'La puerta',kind:'door',text:'Tomás abrió la puerta y la vio por primera vez: su chemise negro, su mirada… y ese flechazo que nunca olvidaría.'},{x:480,y:370,w:90,h:65,label:'El primer saludo',kind:'heart',text:'Se acercó, la saludó de beso y le dijo: «Hola, bienvenida. Siéntate». Karen se sonrojó. Ese pequeño saludo sería el primero de muchos recuerdos.'}]},
-{ name:'CAPÍTULO 2 · ESQUITES + COCA',bg:'#392c59',floor:'#8a526b',walls:'#302344',objects:[{x:690,y:260,w:95,h:75,label:'Puesto de esquites',kind:'corn',text:'Tomás invitó los esquites en su primera salida juntos. Una cita sencilla que se volvió un recuerdo enorme.'},{x:330,y:210,w:70,h:90,label:'La Coca',kind:'soda',text:'Karen invitó la Coca sin imaginar que aquel gesto se convertiría en una tradición de los dos.'},{x:500,y:390,w:80,h:65,label:'Una foto juntos',kind:'photo',text:'A veces las tradiciones más bonitas empiezan sin planearlas. Solo hace falta estar juntos.'}]},
-{ name:'CAPÍTULO 3 · EL PRIMER BESO',bg:'#27294f',floor:'#625077',walls:'#24203d',objects:[{x:710,y:230,w:95,h:80,label:'La despedida',kind:'heart',text:'Al despedirse del trabajo, Tomás la miró. Karen también lo estaba mirando. Por un instante, el mundo pareció quedarse quieto.'},{x:470,y:360,w:100,h:70,label:'Ese beso',kind:'kiss',text:'Tomás se lanzó y le robó un beso. No sabían qué pasaría después, pero algo ya estaba creándose entre los dos.'},{x:260,y:190,w:80,h:70,label:'Un nuevo comienzo',kind:'star',text:'No tenían todas las respuestas. Pero ese beso abrió una historia que todavía siguen escribiendo.'}]},
-{ name:'CAPÍTULO 4 · MUCHOS RECUERDOS',bg:'#293b4c',floor:'#8b9a85',walls:'#354e52',objects:[{x:700,y:230,w:90,h:75,label:'Las manos',kind:'photo',text:'Cada paseo, cada abrazo y cada mano entrelazada guarda un pedacito de su historia.'},{x:320,y:350,w:90,h:75,label:'Las aventuras',kind:'bike',text:'Todavía quedan caminos por recorrer, lugares por conocer y recuerdos por crear.'},{x:510,y:170,w:90,h:75,label:'La carta final',kind:'letter',text:'Has llegado al último recuerdo de esta aventura. Hay una carta que Tomás preparó para Karen.'}]}
-];
-function draw(){let s=scenes[scene];ctx.fillStyle=s.bg;ctx.fillRect(0,0,960,540);ctx.fillStyle=s.floor;ctx.fillRect(35,90,890,410);ctx.fillStyle=s.walls;ctx.fillRect(0,0,960,90);ctx.fillRect(0,90,35,450);ctx.fillRect(925,90,35,450);ctx.fillRect(0,500,960,40); // tile grid
-for(let y=100;y<500;y+=48)for(let x=40;x<920;x+=48){ctx.strokeStyle='#ffffff12';ctx.strokeRect(x,y,48,48)}
-// decor
-for(let x=65;x<900;x+=160){ctx.fillStyle='#ffffff16';ctx.fillRect(x,105,5,5);ctx.fillRect(x+22,140,3,3)}
-s.objects.forEach((o,i)=>{ctx.fillStyle='#17132c55';ctx.fillRect(o.x-5,o.y+o.h-4,o.w+10,12);ctx.fillStyle=o.kind==='door'?'#49324a':o.kind==='pc'?'#415b70':o.kind==='corn'?'#c58a3e':o.kind==='soda'?'#bd466b':o.kind==='kiss'?'#ed77a9':'#f4c978';ctx.fillRect(o.x,o.y,o.w,o.h);ctx.strokeStyle='#211a36';ctx.lineWidth=5;ctx.strokeRect(o.x,o.y,o.w,o.h);ctx.fillStyle='#fff4e7';ctx.font='bold 16px Nunito';ctx.textAlign='center';ctx.fillText(o.kind==='door'?'🚪':o.kind==='pc'?'▣':o.kind==='corn'?'🌽':o.kind==='soda'?'🥤':o.kind==='kiss'?'♥':o.kind==='bike'?'✦':o.kind==='letter'?'✉':'★',o.x+o.w/2,o.y+o.h/2+9);ctx.font='bold 14px Nunito';ctx.fillText(o.label,o.x+o.w/2,o.y+o.h+22)});
-// avatar from custom art cropped into two characters
-let frameW=649; if(couple.complete&&couple.naturalWidth){let sx=player.x<480?0:649;ctx.drawImage(couple,sx,0,648,1212,player.x-30,player.y-90,60,90)}else{ctx.fillStyle='#1b1728';ctx.fillRect(player.x-15,player.y-35,30,35);ctx.fillStyle='#f3c1a1';ctx.fillRect(player.x-12,player.y-58,24,24)}
-ctx.fillStyle='#fff';ctx.font='bold 14px Nunito';ctx.textAlign='center';ctx.fillText('Tomás',player.x,player.y+18);if(near){ctx.fillStyle='#211a36dd';ctx.fillRect(near.x-10,near.y-28,near.w+20,22);ctx.fillStyle='#fff';ctx.fillText('A · '+near.label,near.x+near.w/2,near.y-12)} }
-function nearest(){let best=null,dist=1e9;for(let o of scenes[scene].objects){let d=Math.hypot(player.x-(o.x+o.w/2),player.y-(o.y+o.h/2));if(d<dist&&d<115){dist=d;best=o}}return best}
-function say(who,text){speaker.textContent=who;words.textContent=text;dialog.classList.add('show');shown=true;}
-function interact(){if(shown){dialog.classList.remove('show');shown=false;if(scene===3&&near&&near.kind==='letter'){document.getElementById('ending').classList.remove('hidden')}return}near=nearest();if(!near){toast.textContent='Acércate a un recuerdo para interactuar ♥';return}say(near.kind==='soda'?'Karen':'Tomás',near.text);hearts=Math.min(3,hearts+1);document.getElementById('hearts').textContent='♥ '.repeat(hearts)+'♡ '.repeat(3-hearts);if(near.kind==='letter')toast.textContent='La última sorpresa te espera…'}
-function update(){let speed=3.2;let dx=move.x,dy=move.y;if(keys.ArrowLeft||keys.a)dx=-1;if(keys.ArrowRight||keys.d)dx=1;if(keys.ArrowUp||keys.w)dy=-1;if(keys.ArrowDown||keys.s)dy=1;if(!shown){player.x=Math.max(65,Math.min(895,player.x+dx*speed));player.y=Math.max(145,Math.min(470,player.y+dy*speed))}near=nearest();toast.textContent=near?'Pulsa A para: '+near.label:'Explora el mapa y busca los recuerdos ✦';chapter.textContent=scenes[scene].name;draw();requestAnimationFrame(update)}
-function setScene(n){scene=n;player={x:130,y:360};shown=false;dialog.classList.remove('show');toast.textContent='¡Nuevo capítulo desbloqueado!';}
-document.getElementById('continue').onclick=()=>{dialog.classList.remove('show');shown=false};document.getElementById('act').onclick=interact;document.getElementById('begin').onclick=()=>document.getElementById('intro').classList.add('hidden');document.getElementById('again').onclick=()=>{document.getElementById('ending').classList.add('hidden');setScene(0)};
-window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key===' '||e.key==='Enter')interact();if(e.key==='Escape'&&shown){dialog.classList.remove('show');shown=false}});window.addEventListener('keyup',e=>keys[e.key]=false);
-document.querySelectorAll('[data-dir]').forEach(b=>{let d=b.dataset.dir;const down=e=>{e.preventDefault();if(d==='stop'){move={x:0,y:0};return}move={x:d==='left'?-1:d==='right'?1:0,y:d==='up'?-1:d==='down'?1:0}};b.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>move={x:0,y:0}))});
-// Touch swipe on game field also moves the character
-let sx=0,sy=0;c.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){sx=e.clientX;sy=e.clientY}});c.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){let dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>20){move={x:Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0,y:Math.abs(dy)>=Math.abs(dx)?Math.sign(dy):0};setTimeout(()=>move={x:0,y:0},260)}}});
-// Transition to next map when all 3 memories have been found in current chapter
-let visited=new Set();const oldInteract=interact;document.getElementById('act').onclick=()=>{let o=nearest();if(o&&!visited.has(scene+'-'+o.kind+'-'+o.x)){visited.add(scene+'-'+o.kind+'-'+o.x);oldInteract();let count=[...visited].filter(k=>k.startsWith(scene+'-')).length;if(count>=3){setTimeout(()=>{if(scene<3){setScene(scene+1);say('Narrador','¡Capítulo desbloqueado! Explora este nuevo lugar y descubre otro recuerdo.')}},450)}}else oldInteract()};
-update();
-</script></body></html>
+let current=0;
+const steps=document.querySelectorAll('.step');
+function showBuilder(){
+ document.getElementById('home').style.display='none';
+ document.getElementById('builder').style.display='block';
+ document.getElementById('game').style.display='none';
+ window.scrollTo(0,0);
+}
+function move(direction){
+ if(direction===1 && current<steps.length-1){
+  const fields=steps[current].querySelectorAll('input,textarea');
+  for(const field of fields){
+   if(field.required && !field.value.trim()){
+    field.focus();return;
+   }
+  }
+ }
+ current=Math.max(0,Math.min(steps.length-1,current+direction));
+ steps.forEach((s,i)=>s.classList.toggle('active',i===current));
+ document.getElementById('bar').style.width=((current+1)/steps.length*100)+'%';
+ document.getElementById('back').style.display=current===0?'none':'block';
+ document.getElementById('next').textContent=current===steps.length-1?'✨ Crear mi juego':'Siguiente →';
+ window.scrollTo(0,0);
+ if(direction===1 && current===steps.length-1){
+  document.getElementById('next').onclick=createGame;
+ }
+ else document.getElementById('next').onclick=()=>move(1);
+}
+function value(id){return document.getElementById(id).value.trim()}
+function createGame(){
+ const n1=value('name1')||'Jugador 1';
+ const n2=value('name2')||'Jugador 2';
+ const title=value('title')||'Nuestra historia de amor';
+ document.getElementById('gameTitle').textContent=title;
+ document.getElementById('players').textContent=n1+' ❤️ '+n2;
+ document.getElementById('beginning').textContent=
+  (value('story')||'Una hermosa historia está comenzando.')+
+  (value('place')?' Se conocieron en '+value('place')+'.':'');
+ document.getElementById('memories').innerHTML=
+  [value('memory1'),value('memory2'),value('memory3')]
+  .filter(Boolean).map((m,i)=>'<p class="memory">⭐ Nivel '+(i+1)+': '+escapeHTML(m)+'</p>').join('')||'¡Aquí pronto habrá nuevos recuerdos!';
+ document.getElementById('gameQuestion').textContent=value('question')||'¿Cuál es vuestro recuerdo favorito?';
+ document.getElementById('letterText').textContent=value('letter')||'Gracias por formar parte de esta aventura.';
+ document.documentElement.style.setProperty('--pink',value('color')||'#ff75a9');
+ document.getElementById('builder').style.display='none';
+ document.getElementById('game').style.display='block';
+ document.getElementById('finalLetter').style.display='block';
+ window.scrollTo(0,0);
+}
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function checkAnswer(){
+ const correct=value('answer').toLowerCase();
+ const attempt=value('gameAnswer').toLowerCase();
+ const feedback=document.getElementById('feedback');
+ if(correct && attempt===correct){
+  feedback.textContent='¡Respuesta correcta! ❤️ ¡Nivel superado!';
+ }else{
+  feedback.textContent='¡Casi! Pista: '+(value('hint')||'Piensa en vuestros recuerdos 💗');
+ }
+}
+function shareGame(){
+ const text='¡He creado una aventura romántica para nosotros! ❤️ '+value('title');
+ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+</script>
+</body>
+</html>
